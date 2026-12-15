@@ -224,7 +224,7 @@ export function Gallery() {
             type="search"
             maxLength={160}
             value={query}
-            placeholder="Search by task, skill or number"
+            placeholder="Search skills or number"
             onChange={(event) => filter(pack, event.target.value, group)}
           />
         </label>
