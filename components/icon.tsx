@@ -24,6 +24,11 @@ export function Mark() {
       stroke="currentColor"
       strokeWidth="1.5"
     >
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="m20 7 2 10 5-4-4 5 10 2-10 2 4 5-5-4-2 10-2-10-5 4 4-5-10-2 10-2-4-5 5 4Z"
+      />
       <path d="m20 3 17 17-17 17L3 20Z" />
     </svg>
   );

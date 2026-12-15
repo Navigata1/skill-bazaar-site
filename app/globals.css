@@ -1,7 +1,7 @@
 :root {
-  --navy: #0b1820;
-  --bone: #f3ead9;
-  --amber: #e8aa35;
+  --navy: #061318;
+  --bone: #fff4de;
+  --amber: #ffbf54;
   --muted: #a8b1b6;
   --rule: #52616a;
   --soft-rule: #344650;
@@ -84,7 +84,7 @@ h3 {
   font-size: 32px;
 }
 .container {
-  width: min(100% - 112px, 1424px);
+  width: min(100% - 112px, 1296px);
   margin-inline: auto;
 }
 .section {
@@ -164,8 +164,8 @@ h3 {
   border-bottom: 1px solid var(--rule);
 }
 .header-inner {
-  width: min(100% - 112px, 1424px);
-  min-height: 90px;
+  width: min(100% - 112px, 1296px);
+  min-height: 78px;
   margin: auto;
   display: flex;
   align-items: center;
@@ -174,9 +174,9 @@ h3 {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 23px;
+  gap: 12px;
   white-space: nowrap;
-  font: 600 29px/1.2 var(--serif);
+  font: 600 25px/1.2 var(--serif);
   text-decoration: none;
 }
 .brand-mark {
@@ -203,7 +203,9 @@ h3 {
   padding-inline: 24px;
 }
 .hero {
-  padding-block: 52px 42px;
+  padding-block: clamp(34px, 4.4vw, 70px);
+  position: relative;
+  isolation: isolate;
 }
 .hero h1 {
   max-width: 1000px;

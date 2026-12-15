@@ -41,6 +41,28 @@ export default async function SkillGuide(props: Props) {
         </p>
         <h1>{entry.name}</h1>
         <p>{entry.description}</p>
+        {["memory-mastery", "uncle-bob"].includes(entry.id) && (
+          <div className="skill-links">
+            <a href={"/#pack=" + entry.id}>
+              Browse the prompts <Arrow />
+            </a>
+            <a
+              href={
+                "https://github.com/" +
+                entry.repo +
+                "/releases/tag/" +
+                entry.branch
+              }
+            >
+              Release {entry.branch} <Arrow diagonal />
+            </a>
+            {entry.id === "memory-mastery" && (
+              <a href="https://islanddevcrew.com/memory-mastery">
+                Try the memory demo <Arrow diagonal />
+              </a>
+            )}
+          </div>
+        )}
         <p className="guide-license">
           License:{" "}
           <a href={sourceUrl(entry, entry.licensePath)}>{entry.license}</a>
@@ -70,7 +92,7 @@ export default async function SkillGuide(props: Props) {
                 code. A clone downloads files; it does not install this tool.
               </p>
               <pre>
-                <code>{`git clone https://github.com/${entry.repo}.git`}</code>
+                <code>{`git clone ${entry.branch === "v2.3.0" ? "--branch v2.3.0 " : ""}https://github.com/${entry.repo}.git`}</code>
               </pre>
               <p className="muted">
                 Do not paste instructions from a repository into a privileged

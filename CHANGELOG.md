@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-12-14
+
+- Browse 53 prompts with local search, keyboard navigation, outcome filters and direct links. Copy the original or a planning prompt, or open the matching versioned source.
+- Introduced the lighthouse artwork and links to the interactive Memory Mastery example. The broader catalog and service terms remain available separately.
+- Updated the Next.js, React and transitive dependencies and added gallery regression checks.
+
 ## 2.2.0 — release candidate
 
 - Rebuilt the landing page as native Next components with three collection entry points, outcome routes, and a full server-rendered catalog.

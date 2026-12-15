@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Gallery } from "@/components/gallery";
 import { Catalog } from "@/components/catalog";
 import { Arrow } from "@/components/icon";
 import { CONTACT, catalogEntries } from "@/lib/data";
@@ -12,13 +13,15 @@ const collections = [
   {
     id: "uncle-bob",
     title: "Uncle Bob Skills",
-    description: "Turn software craftsmanship into repeatable checks.",
+    description:
+      "Set a quality bar, check a change or trace a design decision.",
     action: "Explore Uncle Bob",
   },
   {
     id: "memory-mastery",
     title: "Memory Mastery",
-    description: "Inspect, structure, and reconcile agent memory.",
+    description:
+      "See which notes applied on a date and where two accounts disagree.",
     action: "Explore Memory Mastery",
   },
 ];
@@ -57,25 +60,19 @@ export default function Home() {
     <main id="main" className="container">
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">
-          Give your agents
-          <br />
-          better tools.
+          Skill <em>Bazaar</em>
         </h1>
-        <p>
-          Open skills for building, verifying, and remembering.
-          <br className="desktop-break" /> Find the right starting point.
-          Inspect the source.
-          <br className="desktop-break" /> Keep the decision yours.
-        </p>
+        <p>Find a skill for the job in front of you.</p>
         <div className="hero-actions">
-          <a href="#outcomes" className="button">
-            Choose your starting point <Arrow />
+          <a href="#gallery" className="button">
+            Explore 53 skills <Arrow />
           </a>
-          <a href="#catalog" className="text-link">
-            Browse the catalog <Arrow />
+          <a href="#collections" className="text-link">
+            Browse packs
           </a>
         </div>
       </section>
+      <Gallery />
       <section
         id="collections"
         className="collection-rail"
@@ -127,15 +124,10 @@ export default function Home() {
         aria-labelledby="access-title"
       >
         <div className="open-access">
-          <h2 id="access-title">
-            Open skills.
-            <br />
-            Separate services.
-          </h2>
+          <h2 id="access-title">Access and licensing.</h2>
           <h3>The catalog is free to explore.</h3>
           <p>
-            Open-source skills do not require an AgentPact subscription. Read
-            each repository’s license and installation guide before running
+            Read each repository’s license and installation guide before running
             code.
           </p>
           <a href="#collections" className="text-link amber">
@@ -149,8 +141,8 @@ export default function Home() {
             Paid service · availability under review
           </p>
           <p>
-            A separate intelligence service, not an unlock for the skill
-            catalog.
+            The Signal Feed is a separate intelligence service. You can browse
+            the entire catalog without subscribing.
           </p>
           <a
             className="button"

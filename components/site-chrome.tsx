@@ -10,10 +10,11 @@ export function Header() {
           <span>Skill Bazaar</span>
         </Link>
         <nav aria-label="Main navigation">
-          <Link href="/#collections">Collections</Link>
-          <Link href="/#catalog">Browse</Link>
+          <Link href="/#gallery">Gallery</Link>
+          <Link href="/#collections">Packs</Link>
+          <Link href="/#catalog">Catalog</Link>
           <Link href="/#access">Access</Link>
-          <a href="https://islanddevcrew.com">About IDC</a>
+          <a href="https://islanddevcrew.com">IDC</a>
         </nav>
         <a
           className="button button-outline suggest"

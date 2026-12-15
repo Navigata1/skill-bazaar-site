@@ -1,0 +1,479 @@
+[
+  {
+    "number": "01",
+    "slug": "seat-relay",
+    "group": "Start and ship",
+    "kind": "Playbook",
+    "title": "Seat Relay",
+    "job": "Plan five specialist handoffs for one story, each with a fresh context.",
+    "prompt": "Use $seat-relay. Plan the five handoffs for this story. Name what each person or agent needs to receive and what would send the story back."
+  },
+  {
+    "number": "02",
+    "slug": "specifier-seat",
+    "group": "Start and ship",
+    "kind": "Tool-backed",
+    "title": "Specifier Seat",
+    "job": "Turn settled intent into a Gherkin acceptance spec and human-viewpoint QA procedure.",
+    "prompt": "Use $specifier-seat. Turn this settled requirement into a Gherkin feature and a QA walkthrough. Flag open decisions before drafting either."
+  },
+  {
+    "number": "03",
+    "slug": "qa-script-seat",
+    "group": "Start and ship",
+    "kind": "Tool-backed",
+    "title": "QA Script Seat",
+    "job": "Turn a QA procedure into a deterministic, story-bound executable UI gate.",
+    "prompt": "Use $qa-script-seat. Map each QA step to an observable UI assertion. Identify any step that lacks an expected result and list the runtime prerequisites."
+  },
+  {
+    "number": "04",
+    "slug": "crap-gate",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "CRAP Gate",
+    "job": "Put a per-function ceiling on complexity weighted by test coverage.",
+    "prompt": "Use $crap-gate. Score these functions using complexity and coverage. Show the breaches and call out what the coverage number cannot tell us."
+  },
+  {
+    "number": "05",
+    "slug": "mutant-hunt",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Mutant Hunt",
+    "job": "Limit mutation testing to covered changes and report untested lines and survivors.",
+    "prompt": "Use $mutant-hunt. Scope mutation testing to the covered lines in this diff. Report survivors, time limits and any lines left untested."
+  },
+  {
+    "number": "06",
+    "slug": "mutant-excusal-ledger",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Mutant Excusal Ledger",
+    "job": "Require a written equivalence argument for every excused surviving mutant.",
+    "prompt": "Use $mutant-excusal-ledger. Review these surviving mutants. Which have a defensible equivalence argument, and which need a test?"
+  },
+  {
+    "number": "07",
+    "slug": "dependency-fence",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Dependency Fence",
+    "job": "Check imports against allowed layer directions and identify the edges that cross a boundary.",
+    "prompt": "Use $dependency-fence. Check these imports against our layer rules. Show each illegal edge and suggest the smallest way to reverse or remove it."
+  },
+  {
+    "number": "08",
+    "slug": "steering-audit",
+    "group": "Context and agent reliability",
+    "kind": "Tool-backed",
+    "title": "Steering Audit",
+    "job": "Separate generative prompt guidance from checkable rules that belong in gates.",
+    "prompt": "Use $steering-audit. Review our AGENTS.md. Which rules need human judgment and which could a tool check? Return a migration plan without editing files."
+  },
+  {
+    "number": "09",
+    "slug": "priority-zone",
+    "group": "Context and agent reliability",
+    "kind": "Tool-backed",
+    "title": "Priority Zone",
+    "job": "Protect the head of context with a size budget and placement lint.",
+    "prompt": "Use $priority-zone. Check the size and placement of instructions in this prompt. Show which essential rules a reader encounters too late."
+  },
+  {
+    "number": "10",
+    "slug": "trajectory-hygiene",
+    "group": "Context and agent reliability",
+    "kind": "Playbook",
+    "title": "Trajectory Hygiene",
+    "job": "Make the mid-session kill-or-continue call before contamination compounds.",
+    "prompt": "Use $trajectory-hygiene. Review this session for stale assumptions. Should we continue or restart? Identify the evidence worth carrying forward."
+  },
+  {
+    "number": "11",
+    "slug": "threshold-port",
+    "group": "Quality gates",
+    "kind": "Playbook",
+    "title": "Threshold Port",
+    "job": "Keep the value of a human practice, drop its ritual, and retune the numeric gate by experiment.",
+    "prompt": "Use $threshold-port. Design a one-variable experiment to retune this quality threshold for agent work. Name the baseline and rollback condition."
+  },
+  {
+    "number": "12",
+    "slug": "arch-lens",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Arch Lens",
+    "job": "Build a drill-down architecture viewer with dependencies and links to code.",
+    "prompt": "Use $arch-lens. Show this repository as a map of modules and dependencies with links to code. Keep the view outside the repository."
+  },
+  {
+    "number": "13",
+    "slug": "structure-interrogation",
+    "group": "Architecture and modularity",
+    "kind": "Playbook",
+    "title": "Structure Interrogation",
+    "job": "Extract the agent's model of what it built so a human can correct the partition.",
+    "prompt": "Use $structure-interrogation. Explain how this change partitions the system. Identify assumptions about ownership that a human needs to confirm."
+  },
+  {
+    "number": "14",
+    "slug": "essence-pointer",
+    "group": "Learning and transfer",
+    "kind": "Playbook",
+    "title": "Essence Pointer",
+    "job": "Define an implementation by a working example and test it for behavioral parity.",
+    "prompt": "Use $essence-pointer. Use this working example to define observable behavior and a parity test plan for our own implementation."
+  },
+  {
+    "number": "15",
+    "slug": "known-dirty-fixture",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Known-Dirty Fixture",
+    "job": "Make a checker earn trust by failing on known-bad input and passing known-good input.",
+    "prompt": "Use $known-dirty-fixture. Check whether this validator catches a known violation and accepts a valid case. Show both exit codes and flag execution errors."
+  },
+  {
+    "number": "16",
+    "slug": "spec-mulch",
+    "group": "Start and ship",
+    "kind": "Tool-backed",
+    "title": "Spec Mulch",
+    "job": "Identify temporary plans after a merge and preserve the tests that define the behavior.",
+    "prompt": "Use $spec-mulch. List temporary plans that may have outlived their stories. Identify the standing tests and evidence to preserve. Leave files intact."
+  },
+  {
+    "number": "17",
+    "slug": "story-cadence",
+    "group": "Start and ship",
+    "kind": "Playbook",
+    "title": "Story Cadence",
+    "job": "Use small batches and feedback instead of a large plan that decays during execution.",
+    "prompt": "Use $story-cadence. Break this feature into the smallest useful first story and a follow-up. What feedback would change the second story?"
+  },
+  {
+    "number": "18",
+    "slug": "thrash-watch",
+    "group": "Context and agent reliability",
+    "kind": "Playbook",
+    "title": "Thrash Watch",
+    "job": "Recognize circling, breakage chains, and give-up signatures, then choose an intervention.",
+    "prompt": "Use $thrash-watch. Trace where this session started repeating fixes or breaking earlier work. Recommend the next intervention with evidence."
+  },
+  {
+    "number": "19",
+    "slug": "margin-ledger",
+    "group": "Economics and strategy",
+    "kind": "Tool-backed",
+    "title": "Margin Ledger",
+    "job": "Track whether a gate stack preserves the agent's speed advantage over a human baseline.",
+    "prompt": "Use $margin-ledger. Compare time per story against our human baseline. Which checks consume the largest share of the time saved?"
+  },
+  {
+    "number": "20",
+    "slug": "boredom-dividend",
+    "group": "Learning and transfer",
+    "kind": "Playbook",
+    "title": "Boredom Dividend",
+    "job": "Revive valuable practices humans abandoned only because they were tedious.",
+    "prompt": "Use $boredom-dividend. Find a valuable check we stopped doing because it was tedious. Sketch one small automation and a fixture that could disprove it."
+  },
+  {
+    "number": "21",
+    "slug": "stability-order",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Stability Order",
+    "job": "Compute instability, abstractness, and distance from the main sequence.",
+    "prompt": "Use $stability-order. Calculate instability, abstractness and distance for these components. Explain which dependency directions need review."
+  },
+  {
+    "number": "22",
+    "slug": "component-cohesion",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Component Cohesion",
+    "job": "Group code by reuse, release and reasons to change within a single context window.",
+    "prompt": "Use $component-cohesion. Assess this component against reuse, change and release boundaries. Explain the tradeoff and whether it fits one agent context."
+  },
+  {
+    "number": "23",
+    "slug": "boyscout-ratchet",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Boy Scout Ratchet",
+    "job": "Ensure every touched file leaves measurably no worse than it arrived.",
+    "prompt": "Use $boyscout-ratchet. Compare touched files with their baseline. Identify regressions separately from pre-existing debt."
+  },
+  {
+    "number": "24",
+    "slug": "tests-as-spec",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Tests As Spec",
+    "job": "Write the suite as a teaching document for the next fresh-context agent.",
+    "prompt": "Use $tests-as-spec. Read this test suite as a newcomer. Which behaviors are hard to infer? Suggest clearer test names and missing examples."
+  },
+  {
+    "number": "25",
+    "slug": "gherkin-gate",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Gherkin Gate",
+    "job": "Bind red-before-green evidence to the acceptance feature's hash.",
+    "prompt": "Use $gherkin-gate. Check the acceptance ledger against this feature file. Which scenarios lack a failing run followed by a passing run on the same spec?"
+  },
+  {
+    "number": "26",
+    "slug": "interface-budget",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Interface Budget",
+    "job": "Measure the context cost of reading implementation details beyond an interface.",
+    "prompt": "Use $interface-budget. Review the task log for implementation files read beyond the public API. Show the context cost and missing justifications."
+  },
+  {
+    "number": "27",
+    "slug": "comment-as-spec",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Comment as Spec",
+    "job": "Treat interface comments as the machine-readable specification an agent acts from.",
+    "prompt": "Use $comment-as-spec. Review these API comments for missing obligations and implementation details callers should never need to know."
+  },
+  {
+    "number": "28",
+    "slug": "leak-scan",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Leak Scan",
+    "job": "Detect one design decision expressed in multiple modules.",
+    "prompt": "Use $leak-scan. Find decisions encoded in multiple modules. Distinguish shared knowledge from coincidentally equal constants."
+  },
+  {
+    "number": "29",
+    "slug": "define-errors-out",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Define Errors Out",
+    "job": "Remove error cases by redesigning the API instead of adding another handler.",
+    "prompt": "Use $define-errors-out. Identify error cases this API could make impossible. Propose a boundary change and explain what callers would lose."
+  },
+  {
+    "number": "30",
+    "slug": "tornado-detector",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Tornado Detector",
+    "job": "Catch change amplification through the files-touched-per-change trend.",
+    "prompt": "Use $tornado-detector. Chart how many files each change touches over time. Which changes suggest rising coordination costs?"
+  },
+  {
+    "number": "31",
+    "slug": "strategic-ledger",
+    "group": "Economics and strategy",
+    "kind": "Tool-backed",
+    "title": "Strategic Ledger",
+    "job": "Track time spent shipping behavior and improving the structure of the code.",
+    "prompt": "Use $strategic-ledger. Audit our split between feature delivery and structural improvements. Show which refactoring claims lack before-and-after measures."
+  },
+  {
+    "number": "32",
+    "slug": "values-not-disciplines",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Values Not Disciplines",
+    "job": "Require each quality rule to name its measuring tool or admit it is advisory.",
+    "prompt": "Use $values-not-disciplines. List our quality rules. Which have a working check, which require judgment and which claim enforcement without evidence?"
+  },
+  {
+    "number": "33",
+    "slug": "gate-toolchain",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Gate Toolchain",
+    "job": "Select incremental CRAP and mutation tooling by implementation language.",
+    "prompt": "Use $gate-toolchain. Choose incremental complexity and mutation tools for this language. Specify the inputs each tool needs from our build."
+  },
+  {
+    "number": "34",
+    "slug": "coverage-gaming-audit",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Coverage Gaming Audit",
+    "job": "Find tests that execute code without asserting on it, then route them to mutation.",
+    "prompt": "Use $coverage-gaming-audit. Audit this Python suite for tests that run code without checking the outcome. Name the first mutation that could expose each gap."
+  },
+  {
+    "number": "35",
+    "slug": "acceptance-surface-review",
+    "group": "Start and ship",
+    "kind": "Tool-backed",
+    "title": "Acceptance Surface Review",
+    "job": "Define what a human still reads when agents write the implementation.",
+    "prompt": "Use $acceptance-surface-review. Given the risk tier I supplied, list the artifacts I should inspect before approving this change. Flag missing evidence."
+  },
+  {
+    "number": "36",
+    "slug": "instruction-density-cap",
+    "group": "Context and agent reliability",
+    "kind": "Tool-backed",
+    "title": "Instruction Density Cap",
+    "job": "Put a countable ceiling on simultaneous directives in one prompt.",
+    "prompt": "Use $instruction-density-cap. Count simultaneous directives in this prompt and compare them to the selected model budget. Suggest where to split the task."
+  },
+  {
+    "number": "37",
+    "slug": "parnas-partition",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Parnas Partition",
+    "job": "Reject a module boundary that cannot name the design decision it hides.",
+    "prompt": "Use $parnas-partition. Name the design decision each module hides. Which boundaries would force unrelated modules to change together?"
+  },
+  {
+    "number": "38",
+    "slug": "coupling-budget",
+    "group": "Architecture and modularity",
+    "kind": "Tool-backed",
+    "title": "Coupling Budget",
+    "job": "Charge every new cross-module edge against a declared budget and reason.",
+    "prompt": "Use $coupling-budget. Compare dependencies before and after this change. List the new edges, missing reasons and any budget overrun separately."
+  },
+  {
+    "number": "39",
+    "slug": "conceptual-integrity-owner",
+    "group": "Economics and strategy",
+    "kind": "Playbook",
+    "title": "Conceptual Integrity Owner",
+    "job": "Keep one named human accountable for the system's design.",
+    "prompt": "Use $conceptual-integrity-owner. Draft a decision record for this design change. Identify the human owner, alternatives and sign-off still needed."
+  },
+  {
+    "number": "40",
+    "slug": "mythical-agent-month",
+    "group": "Economics and strategy",
+    "kind": "Tool-backed",
+    "title": "Mythical Agent Month",
+    "job": "Size a fleet before communication paths consume the value of parallel work.",
+    "prompt": "Use $mythical-agent-month. Estimate when adding another agent costs more coordination than it saves. Separate serial work from parallel work."
+  },
+  {
+    "number": "41",
+    "slug": "no-silver-bullet-triage",
+    "group": "Economics and strategy",
+    "kind": "Playbook",
+    "title": "No Silver Bullet Triage",
+    "job": "Route accidental complexity to agents and essential meaning to a human decision.",
+    "prompt": "Use $no-silver-bullet-triage. Separate implementation friction from decisions about what this product should mean. Name the decisions that need a human."
+  },
+  {
+    "number": "42",
+    "slug": "manageability-review",
+    "group": "Start and ship",
+    "kind": "Playbook",
+    "title": "Manageability Review",
+    "job": "Decide whether a reviewer can explain the change after one reading.",
+    "prompt": "Use $manageability-review. Restate the control flow after one reading. Mark the first point where a reviewer has to reconstruct hidden state."
+  },
+  {
+    "number": "43",
+    "slug": "egoless-fleet",
+    "group": "Start and ship",
+    "kind": "Tool-backed",
+    "title": "Egoless Fleet",
+    "job": "Replace bare approval with a review record of defects found or hypotheses falsified.",
+    "prompt": "Use $egoless-fleet. Review this change and record each defect found or hypothesis ruled out. Cite the evidence behind every result."
+  },
+  {
+    "number": "44",
+    "slug": "do-it-twice",
+    "group": "Start and ship",
+    "kind": "Tool-backed",
+    "title": "Do It Twice",
+    "job": "Prove one thin end-to-end pilot before parallel agent fan-out.",
+    "prompt": "Use $do-it-twice. Design a thin pilot through every stage of this workflow. What must we observe before expanding to parallel work?"
+  },
+  {
+    "number": "45",
+    "slug": "measurement-humility",
+    "group": "Quality gates",
+    "kind": "Tool-backed",
+    "title": "Measurement Humility",
+    "job": "Give every enforced metric a named failure mode and review date.",
+    "prompt": "Use $measurement-humility. Review our metrics register. How could each target distort behavior, and which reviews are due?"
+  },
+  {
+    "number": "46",
+    "slug": "plan-decay-detector",
+    "group": "Context and agent reliability",
+    "kind": "Tool-backed",
+    "title": "Plan Decay Detector",
+    "job": "Report when the plan's stated assumptions stop matching the repository.",
+    "prompt": "Use $plan-decay-detector. Check this plan against the current tree. List the first assumptions that no longer hold and where we should pause."
+  },
+  {
+    "number": "47",
+    "slug": "change-cost-probe",
+    "group": "Economics and strategy",
+    "kind": "Tool-backed",
+    "title": "Change Cost Probe",
+    "job": "Measure minutes or tokens per story and gate a rising cost-of-change trend.",
+    "prompt": "Use $change-cost-probe. Compare minutes or tokens per finished story over time. Show whether similar changes are getting more expensive."
+  },
+  {
+    "number": "48",
+    "slug": "human-subagent",
+    "group": "Learning and transfer",
+    "kind": "Playbook",
+    "title": "Human Subagent",
+    "job": "Give a junior developer the same brief and checks used to evaluate an agent.",
+    "prompt": "Use $human-subagent. Design a practice assignment for a junior developer using the same brief and quality checks as the agent. Separate coaching from scoring."
+  },
+  {
+    "number": "49",
+    "slug": "strategy-shelf",
+    "group": "Learning and transfer",
+    "kind": "Playbook",
+    "title": "Strategy Shelf",
+    "job": "Read the old engineering canon through the lens of agent-directed work.",
+    "prompt": "Use $strategy-shelf. Choose one classic engineering reading for this design problem. Give me a question to take back to the code."
+  },
+  {
+    "number": "50",
+    "slug": "abstraction-ladder",
+    "group": "Learning and transfer",
+    "kind": "Playbook",
+    "title": "Abstraction Ladder",
+    "job": "Test which fundamentals survive when the next abstraction rung reprices labor.",
+    "prompt": "Use $abstraction-ladder. Identify the layer beneath this tool that I need to understand. Design a small exercise to test that understanding."
+  },
+  {
+    "number": "M1",
+    "slug": "forge-genesis",
+    "group": "Memory Mastery",
+    "kind": "Standalone",
+    "title": "Forge Genesis",
+    "job": "Plan a new memory store with no reader grants by default.",
+    "prompt": "Use $forge-genesis. Plan a fresh local memory store for my project. Show every proposed write and wait for my approval."
+  },
+  {
+    "number": "M2",
+    "slug": "forge-recall",
+    "group": "Memory Mastery",
+    "kind": "Standalone",
+    "title": "Forge Recall",
+    "job": "Check which notes were valid on a date or plan a read-only migration.",
+    "prompt": "Use $forge-recall. Preview a claim from my existing memory store. Check its validity date and source IDs before showing any text."
+  },
+  {
+    "number": "M3",
+    "slug": "forge-hivemind",
+    "group": "Memory Mastery",
+    "kind": "Standalone",
+    "title": "Forge Hivemind",
+    "job": "Trace shared sources and surface disagreements between agents.",
+    "prompt": "Use $forge-hivemind. Compare two agents’ claims within the approved scope. Show shared roots and unresolved conflicts without choosing a winner."
+  }
+]

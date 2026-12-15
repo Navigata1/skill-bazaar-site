@@ -9,11 +9,7 @@ export default function About() {
   return (
     <main id="main" className="container prose-page">
       <p className="eyebrow amber">About the catalog</p>
-      <h1>
-        A starting point.
-        <br />
-        Not a stamp of approval.
-      </h1>
+      <h1>How Skill Bazaar works.</h1>
       <p className="lead">
         Skill Bazaar connects visitors with Island Development Crew’s public
         skills, frameworks, and tools. The repository remains the authority for
@@ -25,7 +21,8 @@ export default function About() {
           Collections are featured for breadth and a clear first-use path, not
           download numbers or popularity. Outcome pairings are editorial
           suggestions, not a claim that the products have been
-          integration-tested together. Listings were reviewed on{" "}
+          integration-tested together. The gallery uses starter prompts from the
+          two v2.3.0 releases. The wider catalog was reviewed on{" "}
           <time dateTime={reviewedAt}>{reviewedAt}</time>.
         </p>
         <p>

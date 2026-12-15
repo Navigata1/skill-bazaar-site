@@ -1,10 +1,10 @@
 # Skill Bazaar
 
-## Give your agents better tools.
+## Find a skill for the job in front of you.
 
 An outcome-first catalog for Island Development Crew’s skills, frameworks, and tools. Start with **Forge 50**, **Uncle Bob Skills**, or **Memory Mastery**; then browse the wider collection by the work you want to do.
 
-Canonical deployment target: **https://skill-bazaar.islanddevcrew.app**. This checkout prepares **2.2.0**; package version and local checks are not evidence of public deployment or independent acceptance.
+[Skill Bazaar](https://skill-bazaar.islanddevcrew.app) · [Gallery](https://skill-bazaar.islanddevcrew.app/#gallery) · [Try #15](https://skill-bazaar.islanddevcrew.app/#skill=known-dirty-fixture) · [Memory example](https://islanddevcrew.com/memory-mastery)
 
 ### What a visitor gets
 
@@ -15,6 +15,16 @@ Canonical deployment target: **https://skill-bazaar.islanddevcrew.app**. This ch
 - A clear separation between open collections and optional paid AgentPact services.
 
 Checkout is not offered by this catalog while AgentPact’s activation and fulfillment are reverified. Existing external payment processing was not changed. Contact **hello@islanddevcrew.com** for access questions.
+
+### Refresh the gallery
+
+The gallery presents 50 Uncle Bob skills and three Memory Mastery skills from the two v2.3.0 releases. The broader catalog counts each collection once. Each starter prompt comes from the package interface file. The optional planning version asks for a proposal without actions and relies on the host for actual permissions.
+
+From this directory, point the generator at clean local checkouts of those tags. It reads files without invoking either pack. Use `--write` to regenerate [the snapshot](lib/skills.json), then inspect the diff and check it again.
+
+```sh
+node scripts/gallery.mjs ../uncle-bob-skills ../neuralforge-memory-mastery --check
+```
 
 ### Run locally
 
