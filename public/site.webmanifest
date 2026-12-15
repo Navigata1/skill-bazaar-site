@@ -4,7 +4,7 @@
   "description": "Curated catalog of real agent skills from Island Development Crew.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1820",
-  "theme_color": "#0b1820",
+  "background_color": "#030e0e",
+  "theme_color": "#030e0e",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

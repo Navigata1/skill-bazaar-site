@@ -64,6 +64,6 @@ For the same automated production HTTP gate used in CI, run `npm run smoke:produ
 
 Run `npm run test`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run smoke:production`, and `npm audit`. Local tests do not prove external link freshness, browser accessibility, hosted rendering, or independent release acceptance. Check those separately before publication.
 
-The site uses Next/React, ordinary CSS, local vector icons, and system fonts. It contains no tracking SDK, account system, database, or checkout backend. Search stays in the browser. See the [catalog policy](app/about/page.tsx) for the visitor-facing boundaries.
+The site uses Next/React, ordinary CSS, local artwork and icons, and self-hosted Inter, Instrument Serif and Space Grotesk. The font licenses are in [public/fonts](public/fonts). It contains no tracking SDK, account system, database, or checkout backend. Search stays in the browser. See the [catalog policy](app/about/page.tsx) for the visitor-facing boundaries.
 
 The source repositories retain their own licenses and attribution. This site repository does not currently declare a separate reuse license; publication is not a grant of unrestricted reuse. The public catalog is an IDC project; AgentPact services are optional.

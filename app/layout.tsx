@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Header, Footer } from "@/components/site-chrome";
+import { sunset } from "@/lib/art";
 import { CANONICAL } from "@/lib/data";
 import "./globals.css";
 import "./gallery.css";
@@ -19,17 +20,12 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: "Skill Bazaar",
     type: "website",
-    images: [
-      {
-        url: "/archipelago-23.webp",
-        alt: "A lighthouse above the islands of Skill Bazaar",
-      },
-    ],
+    images: [sunset],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/archipelago-23.webp"],
+    images: [sunset],
     title: "Skill Bazaar · Explore 53 agent skills",
     description,
   },
@@ -37,7 +33,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
 };
 export const viewport: Viewport = {
-  themeColor: "#061318",
+  themeColor: "#030e0e",
   colorScheme: "dark",
 };
 export default function RootLayout({

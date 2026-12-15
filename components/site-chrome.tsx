@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mark } from "./icon";
+import { Arrow, Mark } from "./icon";
 import { CONTACT } from "@/lib/data";
 export function Header() {
   return (
@@ -14,6 +14,9 @@ export function Header() {
           <Link href="/#collections">Packs</Link>
           <Link href="/#catalog">Catalog</Link>
           <Link href="/#access">Access</Link>
+          <a href="https://islanddevcrew.com/skills">
+            Skill Packages <Arrow diagonal />
+          </a>
           <a href="https://islanddevcrew.com">IDC</a>
         </nav>
         <a

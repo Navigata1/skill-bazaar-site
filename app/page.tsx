@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Gallery } from "@/components/gallery";
 import { Catalog } from "@/components/catalog";
 import { Arrow } from "@/components/icon";
+import { collectionArt, sunset } from "@/lib/art";
 import { CONTACT, catalogEntries } from "@/lib/data";
 const collections = [
   {
@@ -24,7 +26,7 @@ const collections = [
       "See which notes applied on a date and where two accounts disagree.",
     action: "Explore Memory Mastery",
   },
-];
+] as const;
 const outcomes = [
   {
     title: "Build with intent.",
@@ -57,37 +59,63 @@ const outcomes = [
 ];
 export default function Home() {
   return (
-    <main id="main" className="container">
+    <main id="main" className="home">
       <section className="hero" aria-labelledby="hero-title">
+        <Image
+          className="hero-art"
+          src={sunset.url}
+          alt=""
+          width={sunset.width}
+          height={sunset.height}
+          preload
+          unoptimized
+        />
         <h1 id="hero-title">
           Skill <em>Bazaar</em>
         </h1>
-        <p>Find a skill for the job in front of you.</p>
+        <p>
+          Find an agent skill for your task, preview the prompt and check the
+          source.
+        </p>
         <div className="hero-actions">
           <a href="#gallery" className="button">
             Explore 53 skills <Arrow />
           </a>
           <a href="#collections" className="text-link">
-            Browse packs
+            Browse packs <Arrow diagonal />
           </a>
         </div>
       </section>
       <Gallery />
       <section
         id="collections"
-        className="collection-rail"
+        className="section collections"
         aria-label="Featured open-source collections"
       >
-        {collections.map((collection) => (
-          <article key={collection.id}>
-            <p className="eyebrow">Open source</p>
-            <h2>{collection.title}</h2>
-            <p className="collection-description">{collection.description}</p>
-            <Link href={`/skills/${collection.id}`} className="text-link">
-              {collection.action} <Arrow />
-            </Link>
-          </article>
-        ))}
+        <div className="gallery-heading">
+          <h2>Open-source packs</h2>
+          <a href="https://islanddevcrew.com/skills">
+            Skill Packages <Arrow diagonal />
+          </a>
+        </div>
+        <div className="collection-rail">
+          {collections.map((collection) => (
+            <article key={collection.id}>
+              <Image
+                src={collectionArt[collection.id]}
+                alt=""
+                width={1774}
+                height={887}
+                unoptimized
+              />
+              <h3>{collection.title}</h3>
+              <p>{collection.description}</p>
+              <Link href={`/skills/${collection.id}`} className="text-link">
+                {collection.action} <Arrow />
+              </Link>
+            </article>
+          ))}
+        </div>
       </section>
       <section
         id="outcomes"

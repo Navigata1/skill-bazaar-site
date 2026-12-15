@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icon";
+import { collectionArt, sunset } from "@/lib/art";
 import { sourceUrl } from "@/lib/catalog";
 import { CANONICAL, entries } from "@/lib/data";
 // The request boundary handles unknown slugs before rendering. Keep the page
@@ -15,8 +17,14 @@ async function getEntry({ params }: Props) {
   const { slug } = await params;
   return entries.find((entry) => entry.id === slug) ?? notFound();
 }
+function artFor(id: string): string | undefined {
+  return Object.hasOwn(collectionArt, id)
+    ? collectionArt[id as keyof typeof collectionArt]
+    : undefined;
+}
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const entry = await getEntry(props);
+  const images = [artFor(entry.id) ?? sunset.url];
   return {
     title: `${entry.name} — start here`,
     description: entry.description,
@@ -25,22 +33,47 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: `${entry.name} | Skill Bazaar`,
       description: entry.description,
       url: `${CANONICAL}/skills/${entry.id}`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${entry.name} | Skill Bazaar`,
+      description: entry.description,
+      images,
     },
   };
 }
 export default async function SkillGuide(props: Props) {
   const entry = await getEntry(props);
+  const artwork = artFor(entry.id);
   return (
     <main id="main" className="container guide-page">
       <Link className="text-link" href="/#catalog">
         Back to the catalog <Arrow />
       </Link>
       <header className="guide-heading">
+        {artwork && (
+          <Image
+            src={artwork}
+            alt=""
+            width={1774}
+            height={887}
+            preload
+            unoptimized
+          />
+        )}
         <p className="eyebrow amber">
           {entry.kind} · {entry.access}
         </p>
         <h1>{entry.name}</h1>
         <p>{entry.description}</p>
+        {entry.id === "forge-50" && (
+          <div className="skill-links">
+            <a href="https://islanddevcrew.com/forge-50#routes">
+              Explore Forge 50 workflows <Arrow diagonal />
+            </a>
+          </div>
+        )}
         {["memory-mastery", "uncle-bob"].includes(entry.id) && (
           <div className="skill-links">
             <a href={"/#pack=" + entry.id}>
@@ -56,6 +89,11 @@ export default async function SkillGuide(props: Props) {
             >
               Release {entry.branch} <Arrow diagonal />
             </a>
+            {entry.id === "uncle-bob" && (
+              <a href="https://islanddevcrew.com/uncle-bob-skills">
+                Explore Uncle Bob Skills <Arrow diagonal />
+              </a>
+            )}
             {entry.id === "memory-mastery" && (
               <a href="https://islanddevcrew.com/memory-mastery">
                 Try the memory demo <Arrow diagonal />

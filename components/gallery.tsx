@@ -206,6 +206,22 @@ export function Gallery() {
         </a>
       </div>
       <div className="gallery-controls">
+        <div
+          role="group"
+          aria-label="Skill collection"
+          className="gallery-packs"
+        >
+          {(Object.keys(packs) as Pack[]).map((key) => (
+            <button
+              type="button"
+              key={key}
+              onClick={() => filter(key, query)}
+              aria-pressed={key === pack}
+            >
+              {packs[key]}
+            </button>
+          ))}
+        </div>
         <label className="skill-search">
           <span className="sr-only">Search the skill gallery</span>
           <svg
@@ -228,22 +244,6 @@ export function Gallery() {
             onChange={(event) => filter(pack, event.target.value, group)}
           />
         </label>
-        <div
-          role="group"
-          aria-label="Skill collection"
-          className="gallery-packs"
-        >
-          {(Object.keys(packs) as Pack[]).map((key) => (
-            <button
-              type="button"
-              key={key}
-              onClick={() => filter(key, query)}
-              aria-pressed={key === pack}
-            >
-              {packs[key]}
-            </button>
-          ))}
-        </div>
         <select
           aria-label="Filter by outcome"
           value={group}

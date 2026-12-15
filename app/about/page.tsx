@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
+import { sunset } from "@/lib/art";
 import { CONTACT, reviewedAt } from "@/lib/data";
 export const metadata: Metadata = {
   title: "How this catalog works",
   alternates: { canonical: "/about" },
-  openGraph: { title: "How this catalog works | Skill Bazaar", url: "/about" },
+  openGraph: {
+    title: "How this catalog works | Skill Bazaar",
+    url: "/about",
+    images: [sunset],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How this catalog works | Skill Bazaar",
+    images: [sunset],
+  },
 };
 export default function About() {
   return (
